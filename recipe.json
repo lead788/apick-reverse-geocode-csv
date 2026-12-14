@@ -1,0 +1,67 @@
+{
+  "id": "apick-reverse-geocode-csv",
+  "bin": "reverse-geocode-csv",
+  "title": "좌표 주소 변환기",
+  "description": "경도,위도 목록을 지번·도로명 주소와 행정구역으로 바꿉니다. 현장 수집 좌표 정리에 씁니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "좌표",
+    "alias": [
+      "coord",
+      "xy"
+    ],
+    "normalize": "coords"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_reverse",
+      "params": {
+        "x": "{input.0}",
+        "y": "{input.1}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "지번주소",
+      "path": [
+        "parcel"
+      ],
+      "fmt": "cut:80"
+    },
+    {
+      "name": "도로명주소",
+      "path": [
+        "road"
+      ],
+      "fmt": "cut:80"
+    },
+    {
+      "name": "우편번호",
+      "path": [
+        "zipcode"
+      ]
+    },
+    {
+      "name": "시군구",
+      "path": [
+        "hierarchy.sigungu"
+      ]
+    },
+    {
+      "name": "행정동",
+      "path": [
+        "hierarchy.adminDong"
+      ]
+    },
+    {
+      "name": "법정동코드",
+      "path": [
+        "codes.bjdongCode"
+      ]
+    }
+  ]
+}
