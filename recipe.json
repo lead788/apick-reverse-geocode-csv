@@ -28,6 +28,7 @@
     {
       "name": "지번주소",
       "path": [
+        "parcel.address",
         "parcel"
       ],
       "fmt": "cut:80"
@@ -35,6 +36,7 @@
     {
       "name": "도로명주소",
       "path": [
+        "road.address",
         "road"
       ],
       "fmt": "cut:80"
